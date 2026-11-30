@@ -26,58 +26,74 @@ class SinglyLinkedList:
         # Se incrementa size en 1
         self.size +=1
 
-# Insertando en posicion intermedia  
-def append_at_location(self, data, index):
-    if index < 1 or index >= self.size + 1:
-        raise IndexError(f"Index {index} fuera de ranga")
+    #Insertando en posicion intermedia
+    # [A->B->C] -1
+    # [0 1 2]
+    # size = 3    
+    def append_at_location(self, data, index):
+        if index < 1 or index > self.size + 1:
+            raise IndexError(f"Indice {index} fuera de rango")
 
-    # Creo el new node
-    new_node = Node(data)
+        # Crear un nuevo nodo
+        new_node = Node(data)
 
-    # Insertando al inicio de la lista
-    if index == 1:
-        new_node.next = self.head
-        self.head = new_node
-        if self.size == None:
-            self.tail = new_node
-            # Incremento el size en 1 porque se agrego un nuevo nodo  
+        # Insertar al inicio
+        if index == 1:
+            new_node.next = self.head
+            self.head = new_node
+            if self.tail == None:
+                self.tail = new_node
+            # Incremento en 1 el tamaño    
             self.size += 1
-        # Creando variables de control para las inserciones en posiciones intermedias
+        # Creando variables de control
+        # para las inserciones intermedias
         current = self.head
-        previous = None
+        prev = None
         position = 1
 
-        # Traversal (Recorrido) de la lista hasta llegar a la posicion deseada
+        # Traversal (recorrido)
         while current is not None and position < index:
-            previous = current
+            prev = current
             current = current.next
             position += 1
-        # Llego a la posicion deseada, ahora inserto el nuevo nodo
-        # Estoy al final de la lista, entonces el nuevo nodo pasa a ser el tail
+        # Llegando a la posiscion
+        # Estoy al final?
         if current is None:
-            previous.next = new_node
+            prev.next = new_node
             self.tail = new_node
             self.size += 1
-            return
+            return 
 
-        # Si llegamos a una posición intermedia
-        # 🚧 TODO: Pendiente de terminar🚧
+        # Si llegamos a una posicion intermedia
+        new_node.next = current
+        prev.next = new_node
+        self.size += 1
+
+    def print_list(self):
+        current = self.head
+        while current:
+            print(current.data)
+            current = current.next
 
 # 1 Creo funcion principal 
 def main():
     # Creando una instancia de una lista enlazada
     my_list = SinglyLinkedList()
+
     # Agregar elementos a la lista 
-    my_list.append(30)
-    my_list.append(59)
-    my_list.append(80)
-    my_list.append(100)
+    my_list.append("Strong bread flour")
+    my_list.append("Fresh baker's yeast")
+    my_list.append("Sugar")
+    my_list.append("Eggs")
 
-    # Recorrer la lista
-    for value in my_list.head.iter():
-        print(f"{value},", end="")
-    print()
+# Imprimiendo lista
+    my_list.print_list()
 
-# evaluo el valor de __name__
+    print("\n--- Insertando daro intermedio")
+
+    my_list.append_at_location("salt", 2)
+    my_list.print_list()
+
+# Evaluo el valor de __name__
 if __name__ == "__main__":
     main()
